@@ -1,0 +1,73 @@
+@model NoteApp.Models.Notes
+
+@{
+    ViewData["Title"] = "Note Details";
+}
+
+<h2>Note Details</h2>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">@Model.Title</h4>
+        <span class="badge @(Model.Priority switch 
+        {
+            PriorityLevel.High => "bg-danger",
+            PriorityLevel.Medium => "bg-warning text-dark",
+            PriorityLevel.Low => "bg-success",
+            _ => "bg-secondary"
+        })">
+            @Model.Priority Priority
+        </span>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-sm-3">
+                <strong>Content:</strong>
+            </div>
+            <div class="col-sm-9">
+                <p class="card-text">@Model.Content</p>
+            </div>
+        </div>
+        
+        <div class="row mb-3">
+            <div class="col-sm-3">
+                <strong>Priority:</strong>
+            </div>
+            <div class="col-sm-9">
+                <span class="@(Model.Priority switch 
+                {
+                    PriorityLevel.High => "text-danger",
+                    PriorityLevel.Medium => "text-warning",
+                    PriorityLevel.Low => "text-success",
+                    _ => "text-secondary"
+                })">
+                    @Model.Priority
+                </span>
+            </div>
+        </div>
+        
+        <div class="row mb-3">
+            <div class="col-sm-3">
+                <strong>Created:</strong>
+            </div>
+            <div class="col-sm-9">
+                @Model.CreatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-3">
+                <strong>Note ID:</strong>
+            </div>
+            <div class="col-sm-9">
+                <small class="text-muted">@Model.Id</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
